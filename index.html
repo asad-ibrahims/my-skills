@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Consultant & AI Architect | Portfolio</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/bgdMtS0z/Chat-GPT-Image-Jun-21-2026-01-27-21-PM.png">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons (Premium Minimalist Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & DESIGN TOKENS
+           ========================================================================== */
+        :root {
+            /* Colors */
+            --bg-base: #050505;
+            --bg-surface: rgba(25, 25, 25, 0.4);
+            --bg-surface-hover: rgba(35, 35, 35, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.2);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-tertiary: #71717a;
+            
+            --accent-glow: rgba(56, 189, 248, 0.15);
+            --gradient-start: #38bdf8;
+            --gradient-end: #818cf8;
+            --gradient-alt: #c084fc;
+
+            /* Spacing & Layout */
+            --max-width: 1200px;
+            --section-padding: 6rem;
+            --card-radius: 16px;
+            --badge-radius: 999px;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           RESET & BASE
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--gradient-start);
+            color: #fff;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+        /* ==========================================================================
+           UTILITIES & ANIMATIONS
+           ========================================================================== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end), var(--gradient-alt));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-panel {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Keyframes */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        /* ==========================================================================
+           NAVIGATION & PROGRESS BAR
+           ========================================================================== */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-alt));
+            width: 0%;
+            z-index: 1000;
+            transition: width 0.1s ease;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 1rem 0;
+            transition: background var(--transition-fast), backdrop-filter var(--transition-fast);
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            transition: border-color var(--transition-fast);
+        }
+        
+        .logo:hover .logo-img {
+            border-color: var(--gradient-start);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--gradient-start);
+            transition: width var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--badge-radius);
+            background: var(--text-primary);
+            color: var(--bg-base);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: transform var(--transition-fast);
+        }
+
+        .nav-cta:hover { transform: scale(1.05); }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-btn {
+            display: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 5rem;
+            overflow: hidden;
+        }
+
+        /* Ambient Background Effects */
+        .hero-bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulse-glow 8s infinite alternate;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .badge-pro {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--badge-radius);
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: var(--badge-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--text-primary);
+            color: var(--bg-base);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--border-hover);
+        }
+
+        /* ==========================================================================
+           SECTION HEADERS
+           ========================================================================== */
+        section { padding: var(--section-padding) 0; }
+
+        .section-header {
+            margin-bottom: 4rem;
+            text-align: left;
+        }
+        
+        .section-header.center { text-align: center; }
+
+        .section-label {
+            color: var(--gradient-start);
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        /* ==========================================================================
+           GRID & CARDS (Linear / Vercel Aesthetic)
+           ========================================================================== */
+        .grid-auto {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Interactive Magnetic Card */
+        .card-interactive {
+            position: relative;
+            padding: 2rem;
+            border-radius: var(--card-radius);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-smooth), border-color var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+
+        /* Mouse Hover Spotlight Effect */
+        .card-interactive::before {
+            content: "";
+            position: absolute;
+            top: var(--mouse-y, 0);
+            left: var(--mouse-x, 0);
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card-interactive:hover::before { opacity: 1; }
+        .card-interactive:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+        
+        .card-content { position: relative; z-index: 1; }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all var(--transition-smooth);
+        }
+
+        .card-interactive:hover .card-icon {
+            background: var(--text-primary);
+            color: var(--bg-base);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        /* ==========================================================================
+           AI TOOLS (Badges Grid)
+           ========================================================================== */
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .tool-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+            cursor: default;
+        }
+
+        .tool-badge i { font-size: 1.25rem; color: var(--text-primary); }
+
+        .tool-badge:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.3);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        /* ==========================================================================
+           TEACHING & MENTORSHIP
+           ========================================================================== */
+        .list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.01);
+            border: 1px solid transparent;
+            transition: all var(--transition-fast);
+        }
+
+        .list-item:hover {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--border-color);
+            transform: translateX(5px);
+        }
+
+        .list-item i {
+            color: var(--gradient-end);
+            font-size: 1.25rem;
+        }
+
+        /* ==========================================================================
+           FOOTER
+           ========================================================================== */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            border: 1px solid var(--border-color);
+        }
+
+        .social-links a:hover {
+            background: var(--text-primary);
+            color: var(--bg-base);
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Back to top */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-smooth);
+            z-index: 99;
+        }
+
+        #back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #back-to-top:hover {
+            background: var(--text-primary);
+            color: var(--bg-base);
+            transform: translateY(-5px);
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN (Media Queries)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(10, 10, 10, 0.95);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                clip-path: circle(0% at top right);
+                transition: clip-path 0.5s ease-in-out;
+            }
+
+            .nav-links.nav-active { clip-path: circle(150% at top right); }
+            .nav-cta { display: none; }
+            .mobile-menu-btn { display: block; }
+            
+            :root { --section-padding: 4rem; }
+            
+            .hero h1 { font-size: 2.5rem; }
+            .hero-ctas { flex-direction: column; width: 100%; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Bar -->
+    <div id="progress-bar"></div>
+
+    <!-- Sticky Navigation -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <img src="https://i.ibb.co/bgdMtS0z/Chat-GPT-Image-Jun-21-2026-01-27-21-PM.png" alt="Asad Ibrahim" class="logo-img">
+                <span>Asad <span class="text-gradient">Ibrahim</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#expertise" class="nav-link">Expertise</a></li>
+                <li><a href="#web-dev" class="nav-link">Web Dev</a></li>
+                <li><a href="#ai-tools" class="nav-link">AI Arsenal</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#teaching" class="nav-link">Mentorship</a></li>
+            </ul>
+
+            <a href="https://wa.me/923275084710?text=Hello!%20I%20visited%20your%20portfolio%20and%20I'm%20interested%20in%20discussing%20a%20potential%20project%20with%20you." target="_blank" rel="noopener noreferrer" class="nav-cta">Hire Me</a>
+            
+            <button class="mobile-menu-btn" id="mobile-toggle">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg-glow"></div>
+        <div class="container">
+            <div class="hero-content reveal">
+                <div class="badge-pro">
+                    <i class="ph-fill ph-star-four"></i> Open to new opportunities
+                </div>
+                <h1>Engineering <span class="text-gradient">Digital Success</span> for Modern Businesses.</h1>
+                <p>I am a Senior Consultant, AI Engineer, Finance Professional, and Business Analyst bridging the gap between cutting-edge technology and strategic business growth.</p>
+                <div class="hero-ctas">
+                    <a href="#expertise" class="btn btn-primary">
+                        Explore Expertise <i class="ph ph-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/923275084710?text=Hello!%20I%20visited%20your%20portfolio%20and%20I'm%20interested%20in%20discussing%20a%20potential%20project%20with%20you." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <i class="ph ph-whatsapp-logo"></i> Contact Me
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Skills Section -->
+    <section id="expertise" class="glass-panel" style="border-radius: 0; border-left: none; border-right: none;">
+        <div class="container">
+            <div class="section-header center reveal">
+                <span class="section-label">Core Competencies</span>
+                <h2 class="section-title">Professional Skills</h2>
+            </div>
+            
+            <div class="grid-auto">
+                <!-- Skill Card 1 -->
+                <div class="card-interactive reveal">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-chart-line-up"></i></div>
+                        <h3 class="card-title">Finance & Analytics</h3>
+                        <p class="card-desc">Accounting, Bookkeeping, Financial Analysis, Data Analysis, and Advanced Microsoft Excel.</p>
+                    </div>
+                </div>
+                
+                <!-- Skill Card 2 -->
+                <div class="card-interactive reveal" style="transition-delay: 100ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-briefcase"></i></div>
+                        <h3 class="card-title">Business Strategy</h3>
+                        <p class="card-desc">Market Research, Business Research, Report Writing, and Professional Documentation.</p>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="card-interactive reveal" style="transition-delay: 200ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-brain"></i></div>
+                        <h3 class="card-title">AI & Automation</h3>
+                        <p class="card-desc">Prompt Engineering, AI Workflow Design, Analytical Thinking, and Business Automation.</p>
+                    </div>
+                </div>
+
+                <!-- Skill Card 4 -->
+                <div class="card-interactive reveal" style="transition-delay: 300ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-code"></i></div>
+                        <h3 class="card-title">Digital Execution</h3>
+                        <p class="card-desc">Front-End Web Development, Content Writing, Internet Research, and PowerPoint Presentations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Section -->
+    <section id="web-dev">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Technical Stack</span>
+                <h2 class="section-title">Web Development Expertise</h2>
+            </div>
+
+            <div class="grid-auto">
+                <div class="card-interactive reveal">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph-fill ph-file-html"></i></div>
+                        <h3 class="card-title">Core Technologies</h3>
+                        <ul style="margin-top: 1rem; color: var(--text-secondary);">
+                            <li>• HTML5 Architecture</li>
+                            <li>• CSS3 & Styling</li>
+                            <li>• Vanilla JavaScript</li>
+                            <li>• Fast Performance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-interactive reveal" style="transition-delay: 100ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph-fill ph-devices"></i></div>
+                        <h3 class="card-title">Modern Interfaces</h3>
+                        <ul style="margin-top: 1rem; color: var(--text-secondary);">
+                            <li>• Responsive Websites</li>
+                            <li>• Modern UI/UX</li>
+                            <li>• SEO Friendly Development</li>
+                            <li>• Accessibility Focused</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-interactive reveal" style="transition-delay: 200ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph-fill ph-browsers"></i></div>
+                        <h3 class="card-title">Specialized Projects</h3>
+                        <ul style="margin-top: 1rem; color: var(--text-secondary);">
+                            <li>• Business Websites</li>
+                            <li>• Landing Pages</li>
+                            <li>• Portfolio Websites</li>
+                            <li>• Corporate Websites</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Tools Section -->
+    <section id="ai-tools" style="position: relative;">
+        <!-- Background Gradient Graphic -->
+        <div style="position: absolute; top: 0; right: 0; width: 50%; height: 100%; background: radial-gradient(circle at right, rgba(129, 140, 248, 0.05), transparent 60%); z-index: -1;"></div>
+        
+        <div class="container">
+            <div class="section-header center reveal">
+                <span class="section-label">Ecosystem</span>
+                <h2 class="section-title">My AI & Productivity Arsenal</h2>
+                <p style="color: var(--text-secondary); margin-top: 1rem; max-width: 600px; margin-inline: auto;">Leveraging the most powerful tools in the industry to deliver rapid, high-quality results.</p>
+            </div>
+
+            <div class="tools-grid reveal">
+                <!-- Large Language Models -->
+                <div class="tool-badge"><i class="ph-fill ph-robot"></i> ChatGPT</div>
+                <div class="tool-badge"><i class="ph-fill ph-brain"></i> Claude</div>
+                <div class="tool-badge"><i class="ph-fill ph-sparkle"></i> Gemini</div>
+                <div class="tool-badge"><i class="ph-fill ph-magnifying-glass"></i> Perplexity</div>
+                <div class="tool-badge"><i class="ph-fill ph-microsoft-logo"></i> Microsoft Copilot</div>
+                <div class="tool-badge"><i class="ph-fill ph-cube"></i> DeepSeek</div>
+                <div class="tool-badge"><i class="ph-fill ph-twitter-logo"></i> Grok</div>
+
+                <!-- Code Assistants & Builders -->
+                <div class="tool-badge"><i class="ph-fill ph-github-logo"></i> GitHub Copilot</div>
+                <div class="tool-badge"><i class="ph-fill ph-terminal-window"></i> Cursor AI</div>
+                <div class="tool-badge"><i class="ph-fill ph-wind"></i> Windsurf</div>
+                <div class="tool-badge"><i class="ph-fill ph-code-block"></i> Replit AI</div>
+                <div class="tool-badge"><i class="ph-fill ph-heart"></i> Lovable</div>
+                <div class="tool-badge"><i class="ph-fill ph-lightning"></i> Bolt.new</div>
+                <div class="tool-badge"><i class="ph-fill ph-square-logo"></i> V0</div>
+                <div class="tool-badge"><i class="ph-fill ph-github-logo"></i> GitHub</div>
+
+                <!-- Productivity & Automation -->
+                <div class="tool-badge"><i class="ph-fill ph-notebook"></i> Notion AI</div>
+                <div class="tool-badge"><i class="ph-fill ph-palette"></i> Canva</div>
+                <div class="tool-badge"><i class="ph-fill ph-arrows-merge"></i> Zapier</div>
+                <div class="tool-badge"><i class="ph-fill ph-plugs"></i> Make</div>
+                <div class="tool-badge"><i class="ph-fill ph-slack-logo"></i> Slack</div>
+                <div class="tool-badge"><i class="ph-fill ph-trello-logo"></i> Trello</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Websites Section -->
+    <section id="services" class="glass-panel" style="border-radius: 0; border-left: none; border-right: none;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Deliverables</span>
+                <h2 class="section-title">Web Solutions I Build</h2>
+            </div>
+
+            <div class="list-grid reveal">
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Business Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Landing Pages</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Portfolio Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Educational Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Service Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Corporate Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Company Websites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Personal Branding</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> SEO Optimized</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Responsive Sites</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> Modern Dashboards</div>
+                <div class="list-item"><i class="ph-fill ph-check-circle"></i> AI-powered Apps</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teaching & Mentorship -->
+    <section id="teaching">
+        <div class="container">
+            <div class="section-header center reveal">
+                <span class="section-label">Knowledge Transfer</span>
+                <h2 class="section-title">Mentorship & Tutoring</h2>
+            </div>
+            
+            <div class="grid-auto">
+                <div class="card-interactive reveal">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-chalkboard-teacher"></i></div>
+                        <h3 class="card-title">Delivery Methods</h3>
+                        <p class="card-desc">Providing flexible learning environments through <strong>Home Tutoring</strong> and <strong>Online Tutoring</strong> tailored to individual paces.</p>
+                    </div>
+                </div>
+                
+                <div class="card-interactive reveal" style="transition-delay: 100ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-books"></i></div>
+                        <h3 class="card-title">Academic Subjects</h3>
+                        <p class="card-desc">Accounting, Finance, Economics, Business Studies, and Mathematics. Focus on exam prep and concept building.</p>
+                    </div>
+                </div>
+
+                <div class="card-interactive reveal" style="transition-delay: 200ms;">
+                    <div class="card-content">
+                        <div class="card-icon"><i class="ph ph-rocket-launch"></i></div>
+                        <h3 class="card-title">Modern Skills</h3>
+                        <p class="card-desc">Training in AI Tools, Workflow Productivity, and technical Assignment Help to future-proof careers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Work With Me -->
+    <section id="why-me" style="margin-bottom: 4rem;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">The Advantage</span>
+                <h2 class="section-title">Why Work With Me?</h2>
+            </div>
+
+            <div class="tools-grid reveal" style="justify-content: flex-start;">
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-lightning"></i> Fast Learner</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-puzzle-piece"></i> Problem Solver</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-chats-circle"></i> Professional Communication</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-magnifying-glass-plus"></i> Attention to Detail</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-shield-check"></i> Reliable</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-arrows-left-right"></i> Adaptable</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-flask"></i> Research Driven</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-briefcase"></i> Business Mindset</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-book-open"></i> Continuous Learning</div>
+                <div class="tool-badge" style="border-color: rgba(255,255,255,0.1);"><i class="ph-fill ph-users"></i> Client Focused</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo logo">
+                    <img src="https://i.ibb.co/bgdMtS0z/Chat-GPT-Image-Jun-21-2026-01-27-21-PM.png" alt="Asad Ibrahim" class="logo-img">
+                    <span>Asad <span class="text-gradient">Ibrahim</span></span>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/muhammad-asad-ullah-ibrahim/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ph-fill ph-linkedin-logo"></i></a>
+                    <a href="http://github.com/asad-ibrahims" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph-fill ph-github-logo"></i></a>
+                    <a href="mailto:muhammadasadullahibrahim@gmail.com" aria-label="Email"><i class="ph-fill ph-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Designed & Developed with exceptional standards. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top">
+        <i class="ph ph-caret-up"></i>
+    </button>
+
+    <!-- Vanilla JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Dynamic Year for Footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            const icon = mobileBtn.querySelector('i');
+
+            mobileBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+                if (navLinks.classList.contains('nav-active')) {
+                    icon.classList.replace('ph-list', 'ph-x');
+                } else {
+                    icon.classList.replace('ph-x', 'ph-list');
+                }
+            });
+
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('nav-active');
+                    icon.classList.replace('ph-x', 'ph-list');
+                });
+            });
+
+            // 3. Sticky Navbar & Progress Bar & Back to Top
+            const navbar = document.getElementById('navbar');
+            const progressBar = document.getElementById('progress-bar');
+            const backToTop = document.getElementById('back-to-top');
+
+            window.addEventListener('scroll', () => {
+                // Navbar blur effect
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                // Scroll Progress
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + "%";
+
+                // Back to Top visibility
+                if (window.scrollY > 500) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            // 4. Back to Top Click Action
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 5. Scroll Reveal Animation using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: Stop observing once revealed
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1, // Trigger when 10% visible
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 6. Interactive Card Mouse Glow (Premium Linear/Stripe Effect)
+            const cards = document.querySelectorAll('.card-interactive');
+            
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    card.style.setProperty('--mouse-x', `${x}px`);
+                    card.style.setProperty('--mouse-y', `${y}px`);
+                });
+            });
+
+            // 7. Active Nav Link Highlighting based on Scroll Position
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Adjusted offset for sticky header
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(li => {
+                    li.classList.remove('active');
+                    if (li.getAttribute('href').includes(current)) {
+                        li.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
